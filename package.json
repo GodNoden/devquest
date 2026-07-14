@@ -1,0 +1,16 @@
+{
+    "name": "devquest",
+    "private": true,
+    "workspaces": [
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "concurrently -n front,back -c blue,green \"npm run dev -w packages/frontend\" \"npm run start:dev -w packages/backend\"",
+        "dev:electron": "wait-on http://localhost:3000 && npm run dev -w packages/desktop",
+        "dev:all": "concurrently -n front,back,desk -c blue,green,magenta \"npm run dev -w packages/frontend\" \"npm run start:dev -w packages/backend\" \"wait-on http://localhost:3000 && npm run dev -w packages/desktop\""
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "wait-on": "^7.2.0"
+    }
+}
